@@ -1,0 +1,16 @@
+{
+  "name": "chapter-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack school library book borrowing and inventory management system",
+  "scripts": {
+    "build:client": "npm --prefix client run build",
+    "build:server": "npm --prefix server run build",
+    "build": "npm run build:server && npm run build:client",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "db:seed": "npm --prefix server run db:seed",
+    "test:server": "npm --prefix server run test"
+  }
+}
