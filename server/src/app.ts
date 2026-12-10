@@ -14,6 +14,7 @@ import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createBooksRouter } from './modules/books/books.routes.js';
 import { createCopiesRouters } from './modules/copies/copies.routes.js';
 import { createHoldsRouters } from './modules/holds/holds.routes.js';
+import { createLoansRouters } from './modules/loans/loans.routes.js';
 import { sendOk } from './shared/http.js';
 
 export interface CreateAppOptions {
@@ -95,6 +96,14 @@ export function createApp(options: CreateAppOptions = {}): Express {
   });
   app.use('/api/v1/holds', holdsRouter);
   app.use('/api/v1/staff/holds', staffHoldsRouter);
+
+  const { meRouter, loansRouter, staffLoansRouter } = createLoansRouters({
+    pool,
+    requireAuth,
+  });
+  app.use('/api/v1/me', meRouter);
+  app.use('/api/v1/loans', loansRouter);
+  app.use('/api/v1/staff', staffLoansRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
