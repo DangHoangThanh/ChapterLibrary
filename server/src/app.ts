@@ -11,6 +11,7 @@ import { requestLogger } from './middleware/requestLogger.js';
 import { createSessionMiddleware } from './middleware/session.js';
 import { createAdminUsersRouter } from './modules/admin/admin.routes.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
+import { createBooksRouter } from './modules/books/books.routes.js';
 import { sendOk } from './shared/http.js';
 
 export interface CreateAppOptions {
@@ -66,6 +67,14 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use(
     '/api/v1/admin/users',
     createAdminUsersRouter({
+      pool,
+      requireAuth,
+    }),
+  );
+
+  app.use(
+    '/api/v1/books',
+    createBooksRouter({
       pool,
       requireAuth,
     }),
