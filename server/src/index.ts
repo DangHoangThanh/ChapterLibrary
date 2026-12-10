@@ -1,9 +1,14 @@
 import { createApp } from './app.js';
 import { createDbPool } from './config/db.js';
 import { env } from './config/env.js';
+import { startHoldExpiryWorker } from './workers/holdExpiry.js';
 
 const pool = createDbPool(env.activeDatabaseUrl);
 const app = createApp({ config: env, pool });
+const holdExpiryWorker = startHoldExpiryWorker(
+  pool,
+  env.HOLD_EXPIRY_INTERVAL_MS,
+);
 
 const server = app.listen(env.PORT, () => {
   console.log(
@@ -24,6 +29,7 @@ const shutdown = (signal: string) => {
       message: `Received ${signal}, shutting down HTTP server`,
     }),
   );
+  holdExpiryWorker.stop();
   server.close(() => {
     void pool.end().finally(() => process.exit(0));
   });

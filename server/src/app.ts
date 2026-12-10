@@ -13,6 +13,7 @@ import { createAdminUsersRouter } from './modules/admin/admin.routes.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createBooksRouter } from './modules/books/books.routes.js';
 import { createCopiesRouters } from './modules/copies/copies.routes.js';
+import { createHoldsRouters } from './modules/holds/holds.routes.js';
 import { sendOk } from './shared/http.js';
 
 export interface CreateAppOptions {
@@ -87,6 +88,13 @@ export function createApp(options: CreateAppOptions = {}): Express {
   );
   app.use('/api/v1/books', bookCopiesRouter);
   app.use('/api/v1/copies', copiesRouter);
+
+  const { holdsRouter, staffHoldsRouter } = createHoldsRouters({
+    pool,
+    requireAuth,
+  });
+  app.use('/api/v1/holds', holdsRouter);
+  app.use('/api/v1/staff/holds', staffHoldsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
