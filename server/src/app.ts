@@ -12,6 +12,7 @@ import { createSessionMiddleware } from './middleware/session.js';
 import { createAdminUsersRouter } from './modules/admin/admin.routes.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createBooksRouter } from './modules/books/books.routes.js';
+import { createCopiesRouters } from './modules/copies/copies.routes.js';
 import { sendOk } from './shared/http.js';
 
 export interface CreateAppOptions {
@@ -72,6 +73,11 @@ export function createApp(options: CreateAppOptions = {}): Express {
     }),
   );
 
+  const { bookCopiesRouter, copiesRouter } = createCopiesRouters({
+    pool,
+    requireAuth,
+  });
+
   app.use(
     '/api/v1/books',
     createBooksRouter({
@@ -79,6 +85,8 @@ export function createApp(options: CreateAppOptions = {}): Express {
       requireAuth,
     }),
   );
+  app.use('/api/v1/books', bookCopiesRouter);
+  app.use('/api/v1/copies', copiesRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
