@@ -9,6 +9,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { createLoginRateLimiter } from './middleware/rateLimit.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { createSessionMiddleware } from './middleware/session.js';
+import { createAdminUsersRouter } from './modules/admin/admin.routes.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { sendOk } from './shared/http.js';
 
@@ -59,6 +60,14 @@ export function createApp(options: CreateAppOptions = {}): Express {
       pool,
       requireAuth,
       loginRateLimiter,
+    }),
+  );
+
+  app.use(
+    '/api/v1/admin/users',
+    createAdminUsersRouter({
+      pool,
+      requireAuth,
     }),
   );
 
