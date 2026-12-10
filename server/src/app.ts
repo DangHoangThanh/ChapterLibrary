@@ -1,17 +1,25 @@
 import cors from 'cors';
 import express, { type Express } from 'express';
 import helmet from 'helmet';
+import type { Pool } from 'pg';
+import { createDbPool } from './config/db.js';
 import { env, type AppEnv } from './config/env.js';
+import { createRequireAuth } from './middleware/auth.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { createLoginRateLimiter } from './middleware/rateLimit.js';
 import { requestLogger } from './middleware/requestLogger.js';
+import { createSessionMiddleware } from './middleware/session.js';
+import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { sendOk } from './shared/http.js';
 
 export interface CreateAppOptions {
   config?: AppEnv;
+  pool?: Pool;
 }
 
 export function createApp(options: CreateAppOptions = {}): Express {
   const config = options.config ?? env;
+  const pool = options.pool ?? createDbPool(config.activeDatabaseUrl);
   const app = express();
 
   app.set('trust proxy', 1);
@@ -32,6 +40,10 @@ export function createApp(options: CreateAppOptions = {}): Express {
 
   app.use(requestLogger);
   app.use(express.json({ limit: '256kb' }));
+  app.use(createSessionMiddleware(pool, config));
+
+  const requireAuth = createRequireAuth(pool);
+  const loginRateLimiter = createLoginRateLimiter(config);
 
   app.get('/api/v1/health', (_req, res) => {
     sendOk(res, {
@@ -40,6 +52,15 @@ export function createApp(options: CreateAppOptions = {}): Express {
       timestamp: new Date().toISOString(),
     });
   });
+
+  app.use(
+    '/api/v1/auth',
+    createAuthRouter({
+      pool,
+      requireAuth,
+      loginRateLimiter,
+    }),
+  );
 
   app.use(notFoundHandler);
   app.use(errorHandler);

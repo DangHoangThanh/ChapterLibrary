@@ -1,18 +1,30 @@
+import type { Pool } from 'pg';
 import request from 'supertest';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { runMigrations } from '../db/migrate.js';
 import { createApp } from '../src/app.js';
+import { createDbPool } from '../src/config/db.js';
 import { loadEnv } from '../src/config/env.js';
 
 const testConfig = loadEnv({
   NODE_ENV: 'test',
-  DATABASE_URL:
-    'postgres://chapter:chapter_test_password@localhost:5433/chapter_library_test',
   SESSION_SECRET: 'test-session-secret-with-at-least-24-chars',
   CLIENT_ORIGINS: 'http://localhost:5173',
 });
 
 describe('Server foundation and HTTP middleware', () => {
-  const app = createApp({ config: testConfig });
+  let pool: Pool;
+  let app: ReturnType<typeof createApp>;
+
+  beforeAll(async () => {
+    pool = createDbPool(testConfig.activeDatabaseUrl);
+    await runMigrations(pool);
+    app = createApp({ config: testConfig, pool });
+  });
+
+  afterAll(async () => {
+    await pool.end();
+  });
 
   it('returns 200 standard envelope, security headers, and request ID on GET /api/v1/health', async () => {
     const res = await request(app)

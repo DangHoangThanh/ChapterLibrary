@@ -1,7 +1,9 @@
 import { createApp } from './app.js';
+import { createDbPool } from './config/db.js';
 import { env } from './config/env.js';
 
-const app = createApp({ config: env });
+const pool = createDbPool(env.activeDatabaseUrl);
+const app = createApp({ config: env, pool });
 
 const server = app.listen(env.PORT, () => {
   console.log(
@@ -23,7 +25,7 @@ const shutdown = (signal: string) => {
     }),
   );
   server.close(() => {
-    process.exit(0);
+    void pool.end().finally(() => process.exit(0));
   });
 };
 
