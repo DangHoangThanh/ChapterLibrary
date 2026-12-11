@@ -6,60 +6,27 @@ ChapterLibrary is a full-stack school library circulation, catalog, and inventor
 
 ### Student
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <p align="center"><strong>Landing Page and Featured Shelf</strong><br><code>GET /api/v1/books/featured</code></p>
-      <img src="docs/screenshots/guest-landing.png" alt="Landing Page" width="100%" />
-    </td>
-    <td width="50%" valign="top">
-      <p align="center"><strong>Book Catalog</strong><br><code>GET /api/v1/books</code></p>
-      <img src="docs/screenshots/student-catalog.png" alt="Student Book Catalog" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <p align="center"><strong>Book Detail, Derived Stock, and Hold Placement</strong><br><code>GET /api/v1/books/:id</code>, <code>POST /api/v1/holds</code></p>
-      <img src="docs/screenshots/student-book-detail.png" alt="Student Book Detail" width="100%" />
-    </td>
-    <td width="50%" valign="top">
-      <p align="center"><strong>My Borrowing, Online Renewal, and Active Holds</strong><br><code>GET /api/v1/me/borrowing</code>, <code>POST /api/v1/loans/:id/renew</code></p>
-      <img src="docs/screenshots/student-my-borrowing.png" alt="Student My Borrowing" width="100%" />
-    </td>
-  </tr>
-</table>
+| Landing Page & Featured Shelf | Book Catalog (Browse & Search) |
+| :---: | :---: |
+| ![Landing Page](docs/screenshots/guest-landing.png) | ![Student Book Catalog](docs/screenshots/student-catalog.png) |
+
+| Book Detail & Copies | My Borrowing, Renewals & Holds |
+| :---: | :---: |
+| ![Student Book Detail](docs/screenshots/student-book-detail.png) | ![Student My Borrowing](docs/screenshots/student-my-borrowing.png) |
 
 ### Staff
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <p align="center"><strong>Lend Book with Eligibility Check and Hold Pickup</strong><br><code>GET /api/v1/staff/students/:accountId</code>, <code>POST /api/v1/staff/loans/issue</code></p>
-      <img src="docs/screenshots/staff-lend-book.png" alt="Staff Lend Book" width="100%" />
-    </td>
-    <td width="50%" valign="top">
-      <p align="center"><strong>Return Book and Physical Condition Inspection</strong><br><code>GET /api/v1/staff/loans/active-by-copy/:copyCode</code>, <code>POST /api/v1/staff/loans/:id/return</code></p>
-      <img src="docs/screenshots/staff-return-book.png" alt="Staff Return Book" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <p align="center"><strong>Title Inventory</strong><br><code>GET /api/v1/books</code>, <code>POST /api/v1/books</code></p>
-      <img src="docs/screenshots/staff-inventory.png" alt="Staff Inventory" width="100%" />
-    </td>
-    <td width="50%" valign="top">
-      <p align="center"><strong>Book Metadata and Physical Copy Management</strong><br><code>PUT /api/v1/books/:id</code>, <code>POST /api/v1/books/:bookId/copies</code>, <code>PUT /api/v1/copies/:id</code></p>
-      <img src="docs/screenshots/staff-book-detail.png" alt="Staff Book and Copy Management" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <p align="center"><strong>Circulation Records with Overdue and Due-Soon Filtering</strong><br><code>GET /api/v1/staff/loans</code></p>
-      <img src="docs/screenshots/staff-records.png" alt="Staff Loan Records" width="100%" />
-    </td>
-    <td width="50%" valign="top"></td>
-  </tr>
-</table>
+| Staff Panel Home | Lend Book (Checkout & Hold Pickup) |
+| :---: | :---: |
+| ![Staff Panel Home](docs/screenshots/staff-home.png) | ![Staff Lend Book](docs/screenshots/staff-lend-book.png) |
+
+| Return Book & Condition Inspection | Circulation Records & Overdue Filters |
+| :---: | :---: |
+| ![Staff Return Book](docs/screenshots/staff-return-book.png) | ![Staff Loan Records](docs/screenshots/staff-records.png) |
+
+| Title Inventory | Book Metadata & Physical Copy Management |
+| :---: | :---: |
+| ![Staff Inventory](docs/screenshots/staff-inventory.png) | ![Staff Book and Copy Management](docs/screenshots/staff-book-detail.png) |
 
 ## Engineering Highlights
 
