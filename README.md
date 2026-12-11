@@ -2,6 +2,38 @@
 
 ChapterLibrary is a full-stack school library circulation, catalog, and inventory management system pairing a role-tailored React 18 frontend with a production-oriented Node.js, TypeScript, Express 5, and PostgreSQL backend built directly on raw SQL (`pg`, no ORM).
 
+## Application Walkthrough
+
+### Guest and Student Flows
+
+**Public Guest Landing Shelf (`GET /api/v1/books/featured`)**
+![Guest Landing](docs/screenshots/guest-landing.png)
+
+**Student Book Catalog (`GET /api/v1/books`)**
+![Student Book Catalog](docs/screenshots/student-catalog.png)
+
+**Book Detail, Derived Stock, and Hold Placement (`GET /api/v1/books/:id`, `POST /api/v1/holds`)**
+![Student Book Detail](docs/screenshots/student-book-detail.png)
+
+**My Borrowing Dashboard, Online Renewal, and Active Holds (`GET /api/v1/me/borrowing`, `POST /api/v1/loans/:id/renew`)**
+![Student My Borrowing](docs/screenshots/student-my-borrowing.png)
+
+### Staff Counter and Circulation Flows
+
+**Lend Book with Eligibility Check and Hold Pickup (`GET /api/v1/staff/students/:accountId`, `POST /api/v1/staff/loans/issue`)**
+![Staff Lend Book](docs/screenshots/staff-lend-book.png)
+
+**Return Book and Physical Condition Inspection (`GET /api/v1/staff/loans/active-by-copy/:copyCode`, `POST /api/v1/staff/loans/:id/return`)**
+![Staff Return Book](docs/screenshots/staff-return-book.png)
+
+**Circulation Records with Overdue and Due-Soon Filtering (`GET /api/v1/staff/loans`)**
+![Staff Loan Records](docs/screenshots/staff-records.png)
+
+### Admin Account Management
+
+**School Account Directory and Access Control (`GET /api/v1/admin/users`)**
+![Admin Accounts](docs/screenshots/admin-accounts.png)
+
 ## Engineering Highlights
 
 - **Security and Session Lifecycle**:
