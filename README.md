@@ -4,21 +4,21 @@ ChapterLibrary is a full-stack school library circulation, catalog, and inventor
 
 ## Application Walkthrough
 
-### Guest and Student Flows
+### Student
 
-**Public Guest Landing Shelf (`GET /api/v1/books/featured`)**
-![Guest Landing](docs/screenshots/guest-landing.png)
+**Landing Page and Featured Shelf (`GET /api/v1/books/featured`)**
+![Landing Page](docs/screenshots/guest-landing.png)
 
-**Student Book Catalog (`GET /api/v1/books`)**
+**Book Catalog (`GET /api/v1/books`)**
 ![Student Book Catalog](docs/screenshots/student-catalog.png)
 
 **Book Detail, Derived Stock, and Hold Placement (`GET /api/v1/books/:id`, `POST /api/v1/holds`)**
 ![Student Book Detail](docs/screenshots/student-book-detail.png)
 
-**My Borrowing Dashboard, Online Renewal, and Active Holds (`GET /api/v1/me/borrowing`, `POST /api/v1/loans/:id/renew`)**
+**My Borrowing, Online Renewal, and Active Holds (`GET /api/v1/me/borrowing`, `POST /api/v1/loans/:id/renew`)**
 ![Student My Borrowing](docs/screenshots/student-my-borrowing.png)
 
-### Staff Counter and Circulation Flows
+### Staff
 
 **Lend Book with Eligibility Check and Hold Pickup (`GET /api/v1/staff/students/:accountId`, `POST /api/v1/staff/loans/issue`)**
 ![Staff Lend Book](docs/screenshots/staff-lend-book.png)
@@ -26,13 +26,14 @@ ChapterLibrary is a full-stack school library circulation, catalog, and inventor
 **Return Book and Physical Condition Inspection (`GET /api/v1/staff/loans/active-by-copy/:copyCode`, `POST /api/v1/staff/loans/:id/return`)**
 ![Staff Return Book](docs/screenshots/staff-return-book.png)
 
+**Title Inventory (`GET /api/v1/books`, `POST /api/v1/books`)**
+![Staff Inventory](docs/screenshots/staff-inventory.png)
+
+**Book Metadata and Physical Copy Management (`GET /api/v1/books/:id`, `PUT /api/v1/books/:id`, `POST /api/v1/books/:bookId/copies`, `PUT /api/v1/copies/:id`)**
+![Staff Book and Copy Management](docs/screenshots/staff-book-detail.png)
+
 **Circulation Records with Overdue and Due-Soon Filtering (`GET /api/v1/staff/loans`)**
 ![Staff Loan Records](docs/screenshots/staff-records.png)
-
-### Admin Account Management
-
-**School Account Directory and Access Control (`GET /api/v1/admin/users`)**
-![Admin Accounts](docs/screenshots/admin-accounts.png)
 
 ## Engineering Highlights
 
