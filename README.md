@@ -6,34 +6,60 @@ ChapterLibrary is a full-stack school library circulation, catalog, and inventor
 
 ### Student
 
-**Landing Page and Featured Shelf (`GET /api/v1/books/featured`)**
-![Landing Page](docs/screenshots/guest-landing.png)
-
-**Book Catalog (`GET /api/v1/books`)**
-![Student Book Catalog](docs/screenshots/student-catalog.png)
-
-**Book Detail, Derived Stock, and Hold Placement (`GET /api/v1/books/:id`, `POST /api/v1/holds`)**
-![Student Book Detail](docs/screenshots/student-book-detail.png)
-
-**My Borrowing, Online Renewal, and Active Holds (`GET /api/v1/me/borrowing`, `POST /api/v1/loans/:id/renew`)**
-![Student My Borrowing](docs/screenshots/student-my-borrowing.png)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><strong>Landing Page and Featured Shelf</strong><br><code>GET /api/v1/books/featured</code></p>
+      <img src="docs/screenshots/guest-landing.png" alt="Landing Page" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><strong>Book Catalog</strong><br><code>GET /api/v1/books</code></p>
+      <img src="docs/screenshots/student-catalog.png" alt="Student Book Catalog" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><strong>Book Detail, Derived Stock, and Hold Placement</strong><br><code>GET /api/v1/books/:id</code>, <code>POST /api/v1/holds</code></p>
+      <img src="docs/screenshots/student-book-detail.png" alt="Student Book Detail" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><strong>My Borrowing, Online Renewal, and Active Holds</strong><br><code>GET /api/v1/me/borrowing</code>, <code>POST /api/v1/loans/:id/renew</code></p>
+      <img src="docs/screenshots/student-my-borrowing.png" alt="Student My Borrowing" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ### Staff
 
-**Lend Book with Eligibility Check and Hold Pickup (`GET /api/v1/staff/students/:accountId`, `POST /api/v1/staff/loans/issue`)**
-![Staff Lend Book](docs/screenshots/staff-lend-book.png)
-
-**Return Book and Physical Condition Inspection (`GET /api/v1/staff/loans/active-by-copy/:copyCode`, `POST /api/v1/staff/loans/:id/return`)**
-![Staff Return Book](docs/screenshots/staff-return-book.png)
-
-**Title Inventory (`GET /api/v1/books`, `POST /api/v1/books`)**
-![Staff Inventory](docs/screenshots/staff-inventory.png)
-
-**Book Metadata and Physical Copy Management (`GET /api/v1/books/:id`, `PUT /api/v1/books/:id`, `POST /api/v1/books/:bookId/copies`, `PUT /api/v1/copies/:id`)**
-![Staff Book and Copy Management](docs/screenshots/staff-book-detail.png)
-
-**Circulation Records with Overdue and Due-Soon Filtering (`GET /api/v1/staff/loans`)**
-![Staff Loan Records](docs/screenshots/staff-records.png)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><strong>Lend Book with Eligibility Check and Hold Pickup</strong><br><code>GET /api/v1/staff/students/:accountId</code>, <code>POST /api/v1/staff/loans/issue</code></p>
+      <img src="docs/screenshots/staff-lend-book.png" alt="Staff Lend Book" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><strong>Return Book and Physical Condition Inspection</strong><br><code>GET /api/v1/staff/loans/active-by-copy/:copyCode</code>, <code>POST /api/v1/staff/loans/:id/return</code></p>
+      <img src="docs/screenshots/staff-return-book.png" alt="Staff Return Book" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><strong>Title Inventory</strong><br><code>GET /api/v1/books</code>, <code>POST /api/v1/books</code></p>
+      <img src="docs/screenshots/staff-inventory.png" alt="Staff Inventory" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><strong>Book Metadata and Physical Copy Management</strong><br><code>PUT /api/v1/books/:id</code>, <code>POST /api/v1/books/:bookId/copies</code>, <code>PUT /api/v1/copies/:id</code></p>
+      <img src="docs/screenshots/staff-book-detail.png" alt="Staff Book and Copy Management" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><strong>Circulation Records with Overdue and Due-Soon Filtering</strong><br><code>GET /api/v1/staff/loans</code></p>
+      <img src="docs/screenshots/staff-records.png" alt="Staff Loan Records" width="100%" />
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
+</table>
 
 ## Engineering Highlights
 
